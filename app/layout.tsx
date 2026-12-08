@@ -13,17 +13,36 @@ const jakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
+/**
+ * On GitHub Pages, NEXT_PUBLIC_SITE_URL is https://<owner>.github.io/<repo>
+ * (includes the repo segment). Locally it is unset so paths stay /assets/...
+ */
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "");
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
+function iconHref(path: string) {
+  const clean = path.startsWith("/") ? path : `/${path}`;
+  // Deployed Pages: absolute URL under the project site
+  if (siteUrl) return `${siteUrl}${clean}`;
+  // Local / custom domain with optional basePath
+  return `${basePath}${clean}`;
+}
+
+const icon32 = iconHref("/assets/tapsy-favicon-32.png");
+const icon192 = iconHref("/assets/tapsy-favicon-192.png");
+const iconApple = iconHref("/assets/tapsy-apple-touch.png");
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://tapsy.app"),
+  metadataBase: new URL(`${siteUrl || "https://tapsy.app"}/`),
   title: siteContent.meta.title,
   description: siteContent.meta.description,
   icons: {
     icon: [
-      { url: "/assets/tapsy-favicon-32.png", sizes: "32x32", type: "image/png" },
-      { url: "/assets/tapsy-favicon-192.png", sizes: "192x192", type: "image/png" },
+      { url: icon32, sizes: "32x32", type: "image/png" },
+      { url: icon192, sizes: "192x192", type: "image/png" },
     ],
-    shortcut: "/assets/tapsy-favicon-32.png",
-    apple: [{ url: "/assets/tapsy-apple-touch.png", sizes: "180x180", type: "image/png" }],
+    shortcut: icon32,
+    apple: [{ url: iconApple, sizes: "180x180", type: "image/png" }],
   },
   keywords: [
     "Tapsy",

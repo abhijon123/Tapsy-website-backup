@@ -52,6 +52,7 @@ jobs:
           # Project Pages URL is https://<user>.github.io/<repo>/
           # Works for both origin (Tapsy-website) and side (Tapsy-website-backup)
           NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
+          NEXT_PUBLIC_SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
 
       - name: Disable Jekyll
         run: touch out/.nojekyll
