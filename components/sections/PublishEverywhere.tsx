@@ -278,7 +278,7 @@ export function PublishEverywhere() {
   return (
     <section
       id="publish"
-      className="relative overflow-x-clip bg-[#0a0a0f] py-16 text-white sm:py-20"
+      className="relative overflow-x-clip bg-[#0a0a0f] py-12 text-white sm:py-20"
     >
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_0%,rgba(124,58,237,0.22),transparent_50%)]" />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_90%_80%,rgba(217,70,239,0.14),transparent_45%)]" />
@@ -288,13 +288,14 @@ export function PublishEverywhere() {
           <MetricsStrip />
         </Reveal>
 
-        <Reveal className="mx-auto mb-12 max-w-2xl text-center">
-          <h2 className="type-section text-white">
-            Tap once.{" "}
-            <span className="italic text-gradient-tapsy">It lands everywhere.</span>
+        <Reveal className="mx-auto mb-10 max-w-2xl text-center sm:mb-12">
+          <h2 className="type-section text-balance text-white">
+            Create once.{" "}
+            <span className="italic text-gradient-tapsy">Share everywhere.</span>
           </h2>
-          <p className="type-lead mx-auto mt-4 text-white/60">
-            One take in New Post. Hit publish the clip peels out and fans to every feed.
+          <p className="type-lead mx-auto mt-3 max-w-[34ch] text-white/60 sm:mt-4 sm:max-w-2xl">
+            Your experience deserves to reach more people. Create your video review once and share
+            it across discovery feeds and your community.
           </p>
         </Reveal>
 
@@ -335,22 +336,22 @@ export function PublishEverywhere() {
                 ))}
               </div>
 
-              <h3 className="text-[clamp(1.5rem,3vw,2rem)] font-bold tracking-tight">
+              <h3 className="max-w-full text-balance text-[clamp(1.35rem,4.8vw,2rem)] font-bold tracking-tight">
                 {mode === "auto"
-                  ? "Compose once. Watch it split out."
-                  : "Compose once. You pick the feeds."}
+                  ? "Your review doesn’t stop at publish."
+                  : "You pick where your review shows up."}
               </h3>
-              <p className="mt-3 text-[15px] leading-relaxed text-white/60">
+              <p className="mt-3 text-[14px] leading-relaxed text-white/60 sm:text-[15px]">
                 {mode === "auto"
-                  ? "The reel starts in New Post. On publish it leaves the composer as its own card, then beams into Discover, followers, nearby, trending, and categories."
-                  : "Same peel-out, you choose which feeds get a spoke. The clip still comes out of the post as one hub first."}
+                  ? "With Tapsy, your video becomes part of a broader discovery experience across Discover, Nearby, Followers, Trending, and Categories."
+                  : "Same flow, you choose which destinations get your video. Record once, then share where it matters."}
               </p>
 
               <ul className="mt-6 space-y-3">
                 {[
-                  "Video starts inside New Post",
-                  "Peels out as its own published card",
-                  "Then fans to every destination",
+                  "Record directly from your phone",
+                  "Create short and engaging video reviews",
+                  "Help more people discover local businesses",
                 ].map((item) => (
                   <li key={item} className="flex items-center gap-2.5 text-[14px] text-white/80">
                     <span className="flex h-5 w-5 items-center justify-center rounded-full bg-violet-500/20 text-violet-300">

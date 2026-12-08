@@ -237,7 +237,7 @@ export function Navbar() {
                 aria-current={active ? "true" : undefined}
                 onClick={() => selectNav(link.href)}
                 className={cn(
-                  "relative whitespace-nowrap pb-1.5 text-[14px] font-medium transition-colors duration-200 lg:text-[15px]",
+                  "relative whitespace-nowrap rounded-sm pb-1.5 text-[14px] font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-400/80 focus-visible:ring-offset-2 lg:text-[15px]",
                   active
                     ? onDark
                       ? "font-semibold text-white"
@@ -263,7 +263,7 @@ export function Navbar() {
         <div className="hidden items-center gap-2.5 lg:flex">
           <Button size="sm" variant="gradient" onClick={goDownload}>
             <Smartphone className="h-3.5 w-3.5" />
-            Get app
+            Download the App
           </Button>
         </div>
 
@@ -273,7 +273,7 @@ export function Navbar() {
             type="button"
             onClick={() => setMobileMenuOpen((v) => !v)}
             className={cn(
-              "rounded-lg p-1.5 transition",
+              "rounded-lg p-1.5 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-400/80 focus-visible:ring-offset-2",
               onDark ? "text-white" : "text-foreground"
             )}
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
@@ -309,7 +309,7 @@ export function Navbar() {
                     setMobileMenuOpen(false);
                   }}
                   className={cn(
-                    "rounded-xl px-3 py-2.5 text-[15px] font-medium transition",
+                    "rounded-xl px-3 py-2.5 text-[15px] font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-400/80 focus-visible:ring-offset-2",
                     active
                       ? "bg-zinc-100 font-semibold text-zinc-950"
                       : "text-foreground hover:bg-zinc-50"

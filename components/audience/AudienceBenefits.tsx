@@ -77,7 +77,7 @@ export function AudienceBenefits({
           <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-violet-600">
             {eyebrow}
           </p>
-          <h2 className="type-section mt-3 text-balance text-foreground">
+          <h2 className="mt-3 text-balance text-[clamp(1.85rem,3.4vw,2.75rem)] font-bold tracking-[-0.035em] leading-[1.2] text-foreground">
             {titleTypewriter?.length ? (
               <>
                 <span className="block">{title}</span>

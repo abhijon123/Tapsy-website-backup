@@ -53,15 +53,18 @@ function useTypewriter(animatedTexts: string[]) {
   return displayText;
 }
 
-/** Standalone typewriter — locked width, same baseline as surrounding copy */
+/** Standalone typewriter — locked width by default so typing doesn’t reflow */
 export function TypewriterText({
   texts,
   className,
   gradient = true,
+  /** Reserve longest phrase width. Turn off for centered headings so short words don’t look left-shifted. */
+  lockWidth = true,
 }: {
   texts: string[];
   className?: string;
   gradient?: boolean;
+  lockWidth?: boolean;
 }) {
   const displayText = useTypewriter(texts);
   const longest = React.useMemo(
@@ -69,11 +72,25 @@ export function TypewriterText({
     [texts]
   );
 
+  if (!lockWidth) {
+    return (
+      <span
+        className={cn(
+          "inline-block max-w-full overflow-visible whitespace-nowrap align-baseline italic leading-[inherit] pr-[0.55em]",
+          gradient ? "text-gradient-typewriter" : "text-inherit",
+          className
+        )}
+      >
+        {displayText || "\u00A0"}
+      </span>
+    );
+  }
+
   return (
     <span
       className={cn(
         // Extra right pad so italic glyphs + cursor never clip.
-        // Always reserve longest word width so typing never reflows (incl. mobile).
+        // Reserve longest word width so typing never reflows (incl. mobile).
         "relative inline-block max-w-full overflow-visible whitespace-nowrap align-baseline italic leading-[inherit] pr-[0.55em]",
         className
       )}

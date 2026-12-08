@@ -48,7 +48,7 @@ export function AboutHero() {
               About Tapsy
             </p>
 
-            <h1 className="animate-in animate-in-delay-1 mt-3 overflow-visible text-[clamp(1.85rem,6.5vw,3.6rem)] font-bold tracking-[-0.04em] leading-[1.15]">
+            <h1 className="animate-in animate-in-delay-1 mt-3 overflow-visible text-[clamp(1.65rem,4.6vw,2.95rem)] font-bold tracking-[-0.04em] leading-[1.2]">
               <span className="block">Built on trust,</span>
               <span className="block">
                 told in{" "}

@@ -67,16 +67,20 @@ export function HeroSection() {
         style={{ transform: `translate3d(0, ${offset * -0.08}px, 0)` }}
       >
         <div className="grid w-full min-w-0 items-center gap-8 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:gap-12 lg:gap-16 xl:gap-20">
-          <div className="relative z-10 w-full min-w-0 max-w-2xl text-white">
+          <div className="relative z-10 w-full min-w-0 max-w-3xl text-white">
             <p className="animate-in text-[13px] font-medium tracking-wide text-white/55">
               {hero.badge}
             </p>
 
-            <h1 className="animate-in animate-in-delay-1 mt-3 overflow-visible text-[clamp(1.85rem,6.5vw,3.6rem)] font-bold tracking-[-0.04em] leading-[1.15]">
-              <span className="block">Why type when you</span>
-              <span className="block">
-                can{" "}
-                <TypewriterText texts={["tap?", "record?", "share?", "discover?"]} />
+            <h1 className="animate-in animate-in-delay-1 mt-3 space-y-1.5 overflow-visible text-[clamp(1.65rem,4.6vw,2.95rem)] font-bold tracking-[-0.04em] leading-[1.2]">
+              <span className="block max-sm:whitespace-normal sm:whitespace-nowrap">
+                Discover the Real Experience.
+              </span>
+              <span className="block max-sm:whitespace-normal sm:whitespace-nowrap">
+                Not just the{" "}
+                <TypewriterText
+                  texts={["reviews.", "ratings.", "stars.", "guesswork."]}
+                />
               </span>
             </h1>
 
@@ -91,7 +95,7 @@ export function HeroSection() {
                 onClick={goToDownloadCta}
               >
                 <Smartphone className="h-4 w-4" />
-                Get the app
+                {hero.ctaPrimary}
               </Button>
               <Button
                 size="lg"
@@ -104,7 +108,7 @@ export function HeroSection() {
                 }
               >
                 <Play className="h-4 w-4 fill-white" />
-                See how it works
+                {hero.ctaSecondary}
               </Button>
             </div>
 
@@ -118,7 +122,7 @@ export function HeroSection() {
                 ))}
               </div>
               <p className="ml-3 text-[13px] font-medium text-white/60">
-                <span className="font-semibold text-white/85">10K+</span> people joined
+                Your next great experience is just a tap away.
               </p>
             </div>
           </div>

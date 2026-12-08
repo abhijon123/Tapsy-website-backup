@@ -19,41 +19,41 @@ type Mode = "auto" | "manual";
 const flow = [
   {
     id: "record",
-    label: "Record the take",
-    title: "One tap. You’re filming.",
-    detail: "Capture the vibe in a short reel, no setup, no CapCut.",
+    label: "Record",
+    title: "Capture your experience.",
+    detail: "Record directly from the app. Keep it natural and authentic.",
     icon: Video,
     badge: "REC",
   },
   {
     id: "trim",
-    label: "Smart trim",
-    title: "Dead space gone.",
-    detail: "Tapsy keeps the punch and cuts the silence for you.",
+    label: "Smart Trim",
+    title: "Keep it focused.",
+    detail: "Spend less time editing. Keep your video concise and clear.",
     icon: Scissors,
     badge: "Trim",
   },
   {
     id: "audio",
-    label: "Audio clean",
-    title: "Voice clear. Noise down.",
-    detail: "Room buzz drops so the reaction stays front and center.",
+    label: "Audio Enhancement",
+    title: "Make it easier to hear.",
+    detail: "Help your experience come through clearly for anyone watching.",
     icon: Volume2,
     badge: "Audio",
   },
   {
     id: "tags",
-    label: "Geo + vibe tags",
-    title: "Place + vibe stamped.",
-    detail: "Neighborhood and mood tags ride with the clip automatically.",
+    label: "Location and Vibe Tags",
+    title: "Add useful context.",
+    detail: "Location and vibe tags help others discover the right places.",
     icon: MapPin,
     badge: "Tags",
   },
   {
     id: "verified",
-    label: "Verified + ready",
-    title: "Ready to post.",
-    detail: "Verified visit badge on. One take in, publish-ready out.",
+    label: "Publish",
+    title: "Share with the community.",
+    detail: "Publish your finished review and help others discover local businesses.",
     icon: ShieldCheck,
     badge: "Done",
   },
@@ -166,9 +166,9 @@ export function StudioBoard() {
 
           <ul className="mt-7 space-y-2.5">
             {[
-              "Same video all the way through the flow",
-              "No CapCut. No exports. No waiting.",
-              "Verified visit badge rides with the clip",
+              "Record directly from your phone",
+              "No complicated video editing required",
+              "Share finished reviews with the community",
             ].map((item) => (
               <li key={item} className="flex items-center gap-2.5 text-[14px] text-white/75">
                 <span className="flex h-5 w-5 items-center justify-center rounded-full bg-violet-500/20 text-violet-300">

@@ -88,12 +88,13 @@ export function Testimonials() {
     <section id="testimonials" className="site-section bg-white">
       <div className="site-rail">
         <BlurFade className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <div className="max-w-xl">
+          <div className="min-w-0 max-w-3xl">
             <h2 className="type-section text-zinc-950">
               <WordsPullUp text="Loved by real reviewers" />
             </h2>
-            <p className="type-lead mt-3">
-              Food, fitness, travel, nightlife people trust a 30s take over a wall of text.
+            <p className="type-lead mt-3 sm:whitespace-nowrap">
+              Food, fitness, travel, nightlife people trust a 30s take over a wall of
+              text.
             </p>
           </div>
           <p className="shrink-0 text-[15px] font-semibold text-zinc-800">

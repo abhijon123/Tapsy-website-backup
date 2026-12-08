@@ -37,7 +37,10 @@ export function Footer() {
         <div className="grid gap-12 lg:grid-cols-[1.15fr_1fr_1fr] lg:gap-14 xl:gap-20">
           {/* Brand + contact */}
           <div className="max-w-sm">
-            <Link href="/" className="inline-flex items-center">
+            <Link
+              href="/"
+              className="inline-flex items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-400/80 focus-visible:ring-offset-2"
+            >
               <BrandLogo size="md" />
             </Link>
             <p className="mt-3.5 text-[14px] text-zinc-500 sm:text-[15px]">
@@ -49,7 +52,7 @@ export function Footer() {
             </p>
             <a
               href="mailto:hello@tapsy.app"
-              className="mt-6 inline-flex items-center gap-2.5 text-[15px] font-medium text-zinc-600 transition hover:text-zinc-900 sm:text-[16px]"
+              className="mt-6 inline-flex items-center gap-2.5 rounded-md text-[15px] font-medium text-zinc-600 transition hover:text-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-400/80 focus-visible:ring-offset-2 sm:text-[16px]"
             >
               <Mail className="h-5 w-5 text-zinc-400" />
               hello@tapsy.app
@@ -68,7 +71,7 @@ export function Footer() {
                   <li key={link.label}>
                     <Link
                       href={link.href}
-                      className="text-[15px] text-zinc-500 transition hover:text-zinc-900 sm:text-[16px]"
+                      className="rounded-sm text-[15px] text-zinc-500 transition hover:text-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-400/80 focus-visible:ring-offset-2 sm:text-[16px]"
                     >
                       {link.label}
                     </Link>
@@ -80,7 +83,7 @@ export function Footer() {
                   <li key={link.label}>
                     <Link
                       href={link.href}
-                      className="text-[15px] text-zinc-500 transition hover:text-zinc-900 sm:text-[16px]"
+                      className="rounded-sm text-[15px] text-zinc-500 transition hover:text-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-400/80 focus-visible:ring-offset-2 sm:text-[16px]"
                     >
                       {link.label}
                     </Link>
@@ -105,7 +108,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="flex h-12 w-12 items-center justify-center rounded-full border border-zinc-200 transition hover:border-fuchsia-300"
+                className="flex h-12 w-12 items-center justify-center rounded-full border border-zinc-200 transition hover:border-fuchsia-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-400/80 focus-visible:ring-offset-2"
               >
                 <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden>
                   <defs>
@@ -121,7 +124,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Twitter / X"
-                className="flex h-12 w-12 items-center justify-center rounded-full border border-zinc-200 transition hover:border-fuchsia-300"
+                className="flex h-12 w-12 items-center justify-center rounded-full border border-zinc-200 transition hover:border-fuchsia-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-400/80 focus-visible:ring-offset-2"
               >
                 <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" aria-hidden>
                   <defs>
@@ -138,7 +141,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="YouTube"
-                className="flex h-12 w-12 items-center justify-center rounded-full border border-zinc-200 transition hover:border-orange-300"
+                className="flex h-12 w-12 items-center justify-center rounded-full border border-zinc-200 transition hover:border-orange-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-400/80 focus-visible:ring-offset-2"
               >
                 <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden>
                   <defs>

@@ -56,14 +56,16 @@ export function Reveal({
       const ratio = visible / Math.min(rect.height, vh);
 
       if (goingDown) {
-        // Original top-scroll: fire as the block comes up from below (~12% in, above bottom 8%)
+        // Top → bottom: fire as the block rises into view
         if (rect.top < vh * 0.92 && ratio >= 0.12) {
           setShown(true);
           window.clearTimeout(fallback);
         }
       } else {
-        // Bottom-scroll: same effect, but only once the TOP is in view so you can see it
-        if (rect.top < vh * 0.72 && rect.top > -24 && ratio >= 0.12) {
+        // Bottom → top: show once enough of the block is visible.
+        // Don't require the TOP near the viewport — tall blocks (e.g. FAQ)
+        // enter bottom-first and would stay hidden otherwise.
+        if (ratio >= 0.12 && rect.bottom > vh * 0.08) {
           setShown(true);
           window.clearTimeout(fallback);
         }
@@ -143,7 +145,7 @@ export function Stagger({
           setShown(true);
           window.clearTimeout(fallback);
         }
-      } else if (rect.top < vh * 0.72 && rect.top > -24 && ratio >= 0.1) {
+      } else if (ratio >= 0.1 && rect.bottom > vh * 0.08) {
         setShown(true);
         window.clearTimeout(fallback);
       }

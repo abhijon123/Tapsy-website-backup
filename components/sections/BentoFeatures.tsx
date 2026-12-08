@@ -26,12 +26,12 @@ export function BentoFeatures() {
       <div className="site-rail relative">
         <Reveal className="mx-auto mb-12 max-w-2xl text-center">
           <h2 className="type-section text-foreground">
-            Built for how people{" "}
-            <span className="italic text-gradient-tapsy">actually decide</span>
+            Real experiences. More context.{" "}
+            <span className="italic text-gradient-tapsy">Better decisions.</span>
           </h2>
           <p className="type-lead mx-auto mt-4">
-            Old review sites give you walls of text. Tapsy gives you authentic 30s
-            clips food, fitness, travel, beauty, nightlife from people you can see and hear.
+            See genuine customer experiences instead of relying only on written opinions. Get
+            better context on products, services and places before you visit or book.
           </p>
         </Reveal>
 
@@ -55,14 +55,14 @@ export function BentoFeatures() {
                     <Video className="h-5 w-5" />
                   </div>
                   <p className="mb-1 text-[12px] font-bold uppercase tracking-[0.14em] text-violet-200">
-                    Zero fluff
+                    Authenticity
                   </p>
                   <h3 className="text-[22px] font-bold tracking-tight text-white sm:text-[28px]">
-                    30-second express video reels
+                    Short, authentic video reviews
                   </h3>
                   <p className="mt-2 max-w-md text-[14px] leading-relaxed text-white/75">
-                    No 10-minute vlogs. Just direct looks at restaurants, gyms,
-                    hotels, salons, and nights out.
+                    See the atmosphere, experience the vibe and understand what makes a place
+                    worth visiting before you go.
                   </p>
                   <div className="mt-4 inline-flex w-fit items-center gap-2 rounded-full bg-white/15 px-3 py-1.5 text-[12px] font-bold text-white backdrop-blur-md">
                     <span className="h-2 w-2 animate-pulse rounded-full bg-red-400" />
@@ -95,19 +95,19 @@ export function BentoFeatures() {
                   <Wifi className="h-5 w-5 rotate-45" />
                 </div>
                 <p className="mb-1 text-[12px] font-bold uppercase tracking-[0.14em] text-violet-600">
-                  For local venues
+                  For businesses
                 </p>
                 <h3 className="text-[20px] font-bold tracking-tight text-foreground">
-                  NFC tap standees
+                  More visibility for businesses
                 </h3>
                 <p className="mt-2 text-[14px] leading-relaxed text-zinc-500">
-                  Customers tap the counter standee and jump straight into a
-                  verified video review.
+                  Showcase genuine customer experiences, build trust and help potential
+                  customers understand what makes your business special.
                 </p>
                 <div className="mt-auto pt-4">
                   <div className="flex items-center gap-2 rounded-2xl bg-violet-50 px-3 py-2.5 text-[12px] font-semibold text-violet-700">
                     <CheckCircle className="h-4 w-4 shrink-0" />
-                    Free standee for claimed businesses
+                    Grow with authentic video reviews
                   </div>
                 </div>
               </div>

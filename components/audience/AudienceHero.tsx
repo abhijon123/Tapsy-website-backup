@@ -26,6 +26,7 @@ export function AudienceHero({
   videoPoster,
   videoTitle,
   videoPlace,
+  ctaPrimary = "Get the app",
 }: {
   eyebrow: string;
   title: string;
@@ -42,6 +43,7 @@ export function AudienceHero({
   videoPoster?: string;
   videoTitle?: string;
   videoPlace?: string;
+  ctaPrimary?: string;
 }) {
   const offset = useParallax(700);
 
@@ -51,7 +53,7 @@ export function AudienceHero({
         {eyebrow}
       </p>
 
-      <h1 className="animate-in animate-in-delay-1 mt-3 overflow-visible text-[clamp(1.85rem,6.5vw,3.6rem)] font-bold tracking-[-0.04em] leading-[1.15]">
+      <h1 className="animate-in animate-in-delay-1 mt-3 overflow-visible text-[clamp(1.65rem,4.6vw,2.95rem)] font-bold tracking-[-0.04em] leading-[1.2]">
         <span>{title} </span>
         {titleAccent ? <span>{titleAccent} </span> : null}
         {typewriterTexts?.length ? (
@@ -68,7 +70,7 @@ export function AudienceHero({
       <div className="animate-in animate-in-delay-3 mt-7 flex flex-wrap items-center gap-3">
         <Button size="lg" variant="gradient" onClick={goToDownloadCta}>
           <Smartphone className="h-4 w-4" />
-          Get the app
+          {ctaPrimary}
         </Button>
       </div>
     </div>

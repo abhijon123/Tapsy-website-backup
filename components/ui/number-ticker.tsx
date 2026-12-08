@@ -23,6 +23,9 @@ export function NumberTicker({
   const [display, setDisplay] = useState(0);
   const [started, setStarted] = useState(false);
   const ref = useRef<HTMLSpanElement>(null);
+  const fromRef = useRef(0);
+  const displayRef = useRef(0);
+  const firstRun = useRef(true);
 
   useEffect(() => {
     const el = ref.current;
@@ -42,22 +45,38 @@ export function NumberTicker({
 
   useEffect(() => {
     if (!started) return;
+
+    const from = firstRun.current ? 0 : displayRef.current;
+    firstRun.current = false;
+    fromRef.current = from;
+
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) {
+      displayRef.current = value;
       setDisplay(value);
       return;
     }
 
     let raf = 0;
     const start = performance.now();
+    const delta = value - from;
+    // Toggle / follow-up changes: snappier than first scroll-in
+    const runDuration =
+      from === 0 && value !== 0 ? duration : Math.min(duration, 550);
+
     const tick = (now: number) => {
-      const t = Math.min(1, (now - start) / duration);
+      const t = Math.min(1, (now - start) / runDuration);
       const eased = 1 - Math.pow(1 - t, 3);
-      setDisplay(value * eased);
+      const next = from + delta * eased;
+      displayRef.current = next;
+      setDisplay(next);
       if (t < 1) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    return () => {
+      cancelAnimationFrame(raf);
+      fromRef.current = displayRef.current;
+    };
   }, [started, value, duration]);
 
   const formatted =

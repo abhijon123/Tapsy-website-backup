@@ -90,14 +90,15 @@ export function BeforeAfter() {
     <section className="site-section bg-zinc-50">
       <div className="site-rail">
         <BlurFade className="mx-auto max-w-2xl text-center">
-          <h2 className="type-section text-foreground">
+          <h2 className="type-section text-center text-foreground">
             <WordsPullUp
-              text="Same place. Totally different trust."
-              className="justify-center max-sm:flex-wrap sm:!flex-nowrap sm:whitespace-nowrap"
+              text="See what words can’t always explain."
+              className="w-full justify-center max-sm:flex-wrap sm:!flex-nowrap sm:whitespace-nowrap"
             />
           </h2>
-          <p className="type-lead mx-auto mt-3">
-            Reading “great vibes” is guesswork. Watching a 30-second take is proof.
+          <p className="type-lead mx-auto mt-3 max-w-[34ch] text-center text-balance sm:max-w-[34rem]">
+            Traditional reviews can tell you what someone thinks. Video reviews help you
+            understand what they experienced.
           </p>
         </BlurFade>
 
@@ -150,7 +151,8 @@ export function BeforeAfter() {
                   solid experience if you like Italian…
                 </p>
                 <p className="mt-4 text-[13px] font-medium text-zinc-400">
-                  You still don’t know the lighting, noise, or plate size.
+                  A written review might say great atmosphere. A video can show you the lighting,
+                  music, food presentation and overall experience.
                 </p>
               </motion.article>
             ) : (

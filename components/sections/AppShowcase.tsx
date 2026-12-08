@@ -122,15 +122,15 @@ export function AppShowcase() {
         <div className="site-rail relative grid items-center gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.15fr)] lg:gap-8 xl:gap-12">
           <div className="relative z-10 min-w-0">
             <Reveal from="left" className="overflow-visible">
-              <h2 className="type-section overflow-visible text-foreground [font-size:clamp(1.65rem,3.4vw,2.85rem)]">
-                <span className="block">Find top spots</span>
+              <h2 className="type-section overflow-visible text-balance text-foreground sm:[font-size:clamp(1.65rem,3.4vw,2.85rem)]">
+                <span className="block">Find your next favorite place</span>
                 <span className="block overflow-visible italic text-gradient-tapsy">
-                  without guesswork
+                  through real videos
                 </span>
               </h2>
-              <p className="type-lead mt-4 max-w-md">
-                Browse genuine video reels recorded at the venue. See the lighting, hear the music,
-                know before you go.
+              <p className="type-lead mt-3 max-w-[34ch] sm:mt-4 sm:max-w-md">
+                Explore different categories and see what makes each place special before deciding
+                where to go. Real customer experiences, not just star ratings.
               </p>
 
               <AnimatePresence mode="wait">

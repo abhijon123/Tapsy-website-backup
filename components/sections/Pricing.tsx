@@ -94,7 +94,7 @@ function PlanCard({
           <p className="mt-2 flex items-baseline gap-1">
             <span className="text-[2.75rem] font-extrabold tracking-tight leading-none sm:text-[3rem]">
               $
-              <NumberTicker value={price} />
+              <NumberTicker value={price} duration={500} />
             </span>
             <span className="text-[15px] font-medium text-zinc-400">/mo</span>
           </p>

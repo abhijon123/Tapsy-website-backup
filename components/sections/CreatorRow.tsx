@@ -90,13 +90,17 @@ export function CreatorRow() {
   return (
     <section id="creators" className="site-section bg-white">
       <div className="site-rail">
-        <h2 className="type-section overflow-visible text-center text-zinc-950">
-          Why type when you can{" "}
-          <TypewriterText texts={["tap?", "film?", "post?", "glow?"]} />
+        <h2 className="type-section overflow-visible text-balance text-center text-zinc-950">
+          Why read reviews when you can{" "}
+          <TypewriterText
+            texts={["watch them?", "see them?", "feel them?", "trust them?"]}
+          />
         </h2>
-        <p className="type-lead mx-auto mt-4 text-center">
-          Forget outdated text and long paragraphs. With Tapsy, recording a review is as easy as
-          hitting play restaurants, gyms, hotels, salons, nightlife. One tap shares your take.
+        <p className="type-lead mx-auto mt-3 max-w-[34ch] text-center sm:mt-4 sm:max-w-3xl">
+          A five-star rating doesn&apos;t always tell the whole story.{" "}
+          <br className="hidden sm:block" />
+          Watch short, authentic video reviews and discover places that match what
+          you&apos;re looking for.
         </p>
       </div>
 

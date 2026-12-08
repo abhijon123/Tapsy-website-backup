@@ -37,7 +37,7 @@ export function WordsPullUpMultiStyle({
   return (
     <div
       ref={ref}
-      className={`inline-flex flex-wrap items-baseline justify-center overflow-visible ${className}`}
+      className={`inline-flex flex-wrap items-baseline gap-x-[0.28em] overflow-visible ${className}`}
       style={style}
     >
       {words.map((w, i) => (
@@ -47,7 +47,6 @@ export function WordsPullUpMultiStyle({
           animate={isInView ? { y: 0, opacity: 1 } : { y: 16, opacity: 0 }}
           transition={{ duration: 0.45, delay: isInView ? i * 0.05 : 0, ease: [0.16, 1, 0.3, 1] }}
           className={`inline-block overflow-visible pb-[0.12em] leading-[1.2] ${w.className ?? ""}`}
-          style={{ marginRight: "0.28em" }}
         >
           {w.word}
         </motion.span>
@@ -69,7 +68,7 @@ export function WordsPullUp({
   return (
     <div
       ref={ref}
-      className={`inline-flex flex-wrap items-baseline overflow-visible ${className}`}
+      className={`inline-flex flex-wrap items-baseline gap-x-[0.28em] overflow-visible ${className}`}
       style={style}
     >
       {words.map((word, i) => {
@@ -85,7 +84,6 @@ export function WordsPullUp({
               ease: [0.16, 1, 0.3, 1],
             }}
             className="relative inline-block overflow-visible pb-[0.12em] leading-[1.2]"
-            style={{ marginRight: isLast ? 0 : "0.28em" }}
           >
             {word}
             {showAsterisk && isLast && (

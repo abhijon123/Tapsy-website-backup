@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import Image from "next/image";
 import { Reveal } from "@/components/ui/reveal";
 import { assetUrl } from "@/lib/utils";
@@ -18,7 +19,7 @@ export function AudienceShowcase({
   shots,
 }: {
   eyebrow: string;
-  title: string;
+  title: ReactNode;
   description: string;
   points: string[];
   shots: Shot[];
@@ -30,8 +31,10 @@ export function AudienceShowcase({
           <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-violet-600">
             {eyebrow}
           </p>
-          <h2 className="type-section mt-3 text-foreground">{title}</h2>
-          <p className="type-lead mt-4">{description}</p>
+          <h2 className="mt-3 space-y-1 text-[clamp(1.85rem,3.4vw,2.75rem)] font-bold tracking-[-0.035em] leading-[1.2] text-foreground">
+            {title}
+          </h2>
+          <p className="type-lead mt-4 max-w-md">{description}</p>
           <ul className="mt-6 space-y-3">
             {points.map((point) => (
               <li

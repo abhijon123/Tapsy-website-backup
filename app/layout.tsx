@@ -17,14 +17,22 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://tapsy.app"),
   title: siteContent.meta.title,
   description: siteContent.meta.description,
+  icons: {
+    icon: [
+      { url: "/assets/tapsy-favicon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/assets/tapsy-favicon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    shortcut: "/assets/tapsy-favicon-32.png",
+    apple: [{ url: "/assets/tapsy-apple-touch.png", sizes: "180x180", type: "image/png" }],
+  },
   keywords: [
     "Tapsy",
+    "video review platform",
     "video reviews",
-    "restaurant reviews",
-    "authentic reviews",
+    "local business discovery",
+    "authentic customer reviews",
+    "customer video testimonials",
     "30-second reviews",
-    "reels review",
-    "food discovery",
   ],
   openGraph: {
     title: siteContent.meta.title,

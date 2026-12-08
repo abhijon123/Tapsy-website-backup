@@ -37,7 +37,7 @@ export function BlogHero({
         {/* <p className="text-[13px] font-medium tracking-wide text-white/55">
           Tapsy Journal
         </p> */}
-        <h1 className="mt-3 text-[clamp(1.85rem,6.5vw,3.6rem)] font-bold tracking-[-0.04em] leading-[1.15] text-white">
+        <h1 className="mt-3 text-[clamp(1.65rem,4.6vw,2.95rem)] font-bold tracking-[-0.04em] leading-[1.2] text-white">
           {title}
         </h1>
         {subtitle ? (

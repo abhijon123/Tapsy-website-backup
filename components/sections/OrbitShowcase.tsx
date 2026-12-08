@@ -170,11 +170,17 @@ export function OrbitShowcase() {
     >
       <div className="site-rail">
         <div className="mx-auto mb-10 max-w-2xl text-center sm:mb-14">
-          <h2 className="type-section text-zinc-950">
-            <WordsPullUp text="Everything in one tap" className="justify-center" />
+          <h2 className="type-section mx-auto max-w-none text-balance text-center text-zinc-950 sm:max-w-[11.5em]">
+            <WordsPullUp
+              text="Find your next favorite place through real videos"
+              className="w-full justify-center"
+            />
           </h2>
-          <p className="type-lead mx-auto mt-3">
-            Reviews, ratings, tags, and discovery the product around the take.
+          <p className="type-lead mx-auto mt-3 max-w-[34ch] text-pretty text-center text-zinc-600 sm:mt-5 sm:max-w-[48ch]">
+            Looking for somewhere new to eat? Planning a weekend getaway?
+            <br className="hidden sm:block" />
+            Searching for a trusted salon or fitness studio? Explore real
+            customer experiences before you decide.
           </p>
         </div>
 

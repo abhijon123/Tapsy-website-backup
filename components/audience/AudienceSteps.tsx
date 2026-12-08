@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/reveal";
 import { TypewriterText } from "@/components/ui/hero-4";
 
@@ -17,7 +18,7 @@ export function AudienceSteps({
   steps,
 }: {
   eyebrow: string;
-  title?: string;
+  title?: ReactNode;
   /** Static prefix before typewriter, e.g. "Scan. Record." */
   titlePrefix?: string;
   titleTypewriter?: string[];
@@ -30,7 +31,7 @@ export function AudienceSteps({
           <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-violet-600">
             {eyebrow}
           </p>
-          <h2 className="type-section mt-3 text-foreground">
+          <h2 className="mt-3 space-y-1 text-[clamp(1.85rem,3.4vw,2.75rem)] font-bold tracking-[-0.035em] leading-[1.2] text-foreground">
             {titlePrefix && titleTypewriter?.length ? (
               <>
                 {titlePrefix}{" "}
@@ -49,7 +50,7 @@ export function AudienceSteps({
                 <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-tapsy text-[15px] font-bold text-white shadow-[0_10px_24px_-12px_rgba(217,70,239,0.55)]">
                   {step.n}
                 </span>
-                <h3 className="text-[17px] font-bold tracking-tight text-foreground sm:text-[18px]">
+                <h3 className="min-w-0 text-[17px] font-bold tracking-tight text-foreground sm:whitespace-nowrap sm:text-[18px]">
                   {step.title}
                 </h3>
               </div>

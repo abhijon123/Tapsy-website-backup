@@ -63,13 +63,16 @@ export function ScrollySteps() {
       />
 
       <div className="site-rail relative">
-        <Reveal className="mx-auto mb-6 max-w-2xl text-center sm:mb-7">
-          <h2 className="type-section whitespace-nowrap text-foreground max-sm:whitespace-normal">
-            From tap to{" "}
-            <span className="italic text-gradient-tapsy">trusted take.</span>
+        <Reveal className="mx-auto mb-6 max-w-3xl text-center sm:mb-7">
+          <h2 className="type-section text-balance text-center text-foreground max-sm:whitespace-normal sm:whitespace-nowrap">
+            From real experience to{" "}
+            <span className="italic text-gradient-tapsy">real discovery.</span>
           </h2>
-          <p className="type-lead mx-auto mt-3">
-            {stepsIntro.subheading}
+          <p className="type-lead mx-auto mt-3 max-w-[34ch] text-center sm:max-w-3xl">
+            Sharing and discovering experiences has never been easier.{" "}
+            <br className="hidden sm:block" />
+            Record, publish, and help others discover local businesses through
+            real video.
           </p>
         </Reveal>
 

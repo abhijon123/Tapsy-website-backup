@@ -34,11 +34,12 @@ export function SpreadScene() {
 
         <Reveal from="right" delay={0.08}>
           <h2 className="type-section text-zinc-950">
-            <WordsPullUp text="Spread the scene, seamless" />
+            <WordsPullUp text="Better discovery. More visibility." />
           </h2>
           <p className="type-lead mt-4">
-            Record your real review in seconds to Tapsy, Insta, TikTok, or WhatsApp. Your story
-            travels fast because real moments deserve to be seen, heard, and believed.
+            Tapsy brings customers and local businesses together through authentic video
+            experiences. Discover places, explore real experiences and share opinions with a
+            growing community.
           </p>
         </Reveal>
       </div>

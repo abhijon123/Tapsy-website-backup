@@ -26,22 +26,22 @@ export function DownloadCTA() {
           <div className="relative z-10 flex min-h-[320px] items-center px-5 py-10 sm:min-h-[380px] sm:px-12 sm:py-14 lg:min-h-[420px] lg:px-16 lg:py-16">
             <div className="flex w-full max-w-[38rem] min-w-0 flex-col gap-5">
               <h2 className="text-[clamp(1.5rem,4.2vw,2.35rem)] font-semibold tracking-[-0.02em] leading-[1.2] text-white drop-shadow-[0_1px_12px_rgba(76,29,149,0.35)]">
-                Show It.{" "}
+                Stop guessing.{" "}
                 <TypewriterText
                   gradient={false}
                   className="text-white"
                   texts={[
-                    "Don’t Just Say It.",
-                    "Film the vibe.",
-                    "Share the take.",
-                    "Prove the moment.",
+                    "Start watching.",
+                    "Start sharing.",
+                    "Start discovering.",
+                    "Download Tapsy.",
                   ]}
                 />
               </h2>
               <p className="text-[15px] leading-[1.55] text-white/95 sm:text-[18px] sm:leading-[1.55]">
-                Your honest reel review will guide your community to the best
-                businesses and brands. Your video voice is powerful. On Tapsy, you
-                can use it.
+                Your next great discovery starts with Tapsy. Explore authentic video
+                reviews, share your experiences and discover local businesses in a more
+                engaging way.
               </p>
 
               <div className="mt-1 flex flex-wrap gap-3.5 sm:gap-4">

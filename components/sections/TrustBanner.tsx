@@ -11,10 +11,11 @@ export function TrustBanner() {
 
         <div className="relative z-10 max-w-3xl">
           <h2 className="text-[clamp(1.9rem,3.8vw,3rem)] font-extrabold tracking-[-0.04em] leading-[1.15] text-white">
-            Be seen. Be heard. Be shared.
+            Your next great discovery starts with Tapsy
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-[15px] leading-relaxed text-white/85 sm:text-[17px]">
-            Turn personal experiences into stories people trust and share.
+            Stop guessing. Start watching. Explore authentic video reviews and discover local
+            businesses in a more engaging way.
           </p>
 
           <div className="mt-6 flex items-center justify-center gap-8">
