@@ -17,22 +17,35 @@ export function StickyCTA() {
     pathname.startsWith("/blogs/") ||
     pathname === "/businesses" ||
     pathname.startsWith("/businesses/") ||
+    pathname === "/gig-pro" ||
+    pathname.startsWith("/gig-pro/") ||
     pathname === "/reviewers" ||
-    pathname.startsWith("/reviewers/");
+    pathname.startsWith("/reviewers/") ||
+    pathname === "/terms" ||
+    pathname.startsWith("/terms/") ||
+    pathname === "/privacy-policy" ||
+    pathname.startsWith("/privacy-policy/");
 
   useEffect(() => {
     const onScroll = () => {
       const hero = document.querySelector("section");
       const download = document.getElementById("download-cta");
+      const footer = document.querySelector("footer");
       const pastHero = window.scrollY > (hero?.clientHeight ?? 640) * 0.55;
+      const nearDownload =
+        Boolean(download) &&
+        download!.getBoundingClientRect().top < window.innerHeight * 0.85;
+      // Hide when footer enters the viewport so the pill never covers footer links
       const nearFooter =
-        download &&
-        download.getBoundingClientRect().top < window.innerHeight * 0.85;
-      // On inner pages (no download banner), hide near page bottom
+        Boolean(footer) &&
+        footer!.getBoundingClientRect().top < window.innerHeight - 24;
       const nearBottom =
         window.innerHeight + window.scrollY >=
-        document.documentElement.scrollHeight - 120;
-      setShow(pastHero && !(nearFooter || (isInnerPage && nearBottom)));
+        document.documentElement.scrollHeight - 280;
+      setShow(
+        pastHero &&
+          !(nearDownload || nearFooter || (isInnerPage && nearBottom))
+      );
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });

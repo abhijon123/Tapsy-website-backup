@@ -41,6 +41,12 @@ export const siteVideos = {
   ],
 } as const;
 
+/** Gig Pro page phone mockups only — do not reuse on home/audience pages */
+export const gigProVideos = {
+  hero: assetUrl("/assets/videos/Gig_pro_video_1.mp4"),
+  benefits: assetUrl("/assets/videos/Gig_pro_video_2.mp4"),
+} as const;
+
 /** Real first-frame posters (matched to each reel) — video-card look while loading */
 export const sitePosters = {
   hero: assetUrl("/assets/posters/reel-1.jpg"),
