@@ -19,6 +19,7 @@ type NavLink = {
 const navLinks: NavLink[] = [
   { label: "How it works", href: "/#how-it-works", sectionId: "how-it-works" },
   { label: "Businesses", href: "/businesses" },
+  { label: "Gig Pro", href: "/gig-pro" },
   { label: "Reviewers", href: "/reviewers" },
   { label: "About", href: "/about" },
   { label: "Blogs", href: "/blogs" },
@@ -28,9 +29,19 @@ const navLinks: NavLink[] = [
 /** top = transparent over hero; dark = frosted glass on dark band; light = solid white */
 type NavTone = "top" | "dark" | "light";
 
+/** Routes with a full-bleed dark `#hero` — elsewhere start on light nav for readable links */
+function pathHasDarkHero(pathname: string) {
+  if (pathname === "/") return true;
+  return ["/businesses", "/reviewers", "/gig-pro"].some(
+    (route) => pathname === route || pathname.startsWith(`${route}/`)
+  );
+}
+
 export function Navbar() {
   const pathname = usePathname();
-  const [navTone, setNavTone] = useState<NavTone>("top");
+  const [navTone, setNavTone] = useState<NavTone>(() =>
+    pathHasDarkHero(pathname) ? "top" : "light"
+  );
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeHref, setActiveHref] = useState<string>("");
   const menuId = useId();
@@ -45,10 +56,16 @@ export function Navbar() {
 
   // Transparent at top → dark glass over hero only → white blur after (incl. publish)
   // Publish used to stay on black glass, which hid the logo on the dark band.
+  // Pages without #hero (legal, about, blogs, …) stay on light nav so links stay readable.
   useEffect(() => {
     const update = () => {
       const hero = document.getElementById("hero");
-      const heroBottom = hero?.getBoundingClientRect().bottom ?? 0;
+      if (!hero) {
+        setNavTone("light");
+        return;
+      }
+
+      const heroBottom = hero.getBoundingClientRect().bottom;
       const y = window.scrollY;
 
       if (y < 12) {

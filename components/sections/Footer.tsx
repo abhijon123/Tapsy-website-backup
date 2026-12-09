@@ -10,6 +10,7 @@ const quickLinksLeft = [
   { label: "About Tapsy", href: "/about" },
   { label: "For Reviewers", href: "/reviewers" },
   { label: "For Business", href: "/businesses" },
+  { label: "For Gig Pro", href: "/gig-pro" },
   { label: "Testimonials", href: "/#testimonials" },
 ];
 
@@ -17,6 +18,13 @@ const quickLinksRight = [
   { label: "Pricing", href: "/#pricing" },
   { label: "Blogs", href: "/blogs" },
   { label: "Contact", href: "/about#faq" },
+];
+
+const legalLinks = [
+  { label: "Privacy Policy", href: "/privacy-policy", ready: true },
+  { label: "Terms & Conditions", href: "/terms", ready: true },
+  { label: "Cookie Policy", href: "/cookies", ready: false },
+  { label: "Refund Policy", href: "/refund", ready: false },
 ];
 
 /** Brand gradient for social glyphs — purple → magenta → coral */
@@ -43,15 +51,14 @@ export function Footer() {
             >
               <BrandLogo size="md" />
             </Link>
-            <p className="mt-3.5 text-[14px] text-zinc-500 sm:text-[15px]">
-              © Copyright Tapsy 2026
-            </p>
             <p className="mt-5 text-[15px] leading-relaxed text-zinc-500 sm:text-[16px]">
               Empowering businesses with innovative digital solutions. We create meaningful
               experiences that drive success.
             </p>
             <a
               href="mailto:hello@tapsy.app"
+              target="_blank"
+              rel="noopener noreferrer"
               className="mt-6 inline-flex items-center gap-2.5 rounded-md text-[15px] font-medium text-zinc-600 transition hover:text-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-400/80 focus-visible:ring-offset-2 sm:text-[16px]"
             >
               <Mail className="h-5 w-5 text-zinc-400" />
@@ -154,6 +161,41 @@ export function Footer() {
                 </svg>
               </a>
             </div>
+          </div>
+        </div>
+
+        {/* Legal bar */}
+        <div className="mt-12 border-t border-zinc-100 pt-6 sm:mt-14 sm:pt-7">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+            <p className="text-[13px] text-zinc-500 sm:text-[14px]">
+              © Copyright Tapsy 2026
+            </p>
+            <nav
+              aria-label="Legal"
+              className="flex flex-wrap items-center gap-x-2 gap-y-2 text-[13px] text-zinc-500 sm:justify-end sm:text-[14px]"
+            >
+              {legalLinks.map((link, i) => (
+                <span key={link.label} className="inline-flex items-center gap-x-2">
+                  {i > 0 ? (
+                    <span className="select-none text-zinc-300" aria-hidden>
+                      ·
+                    </span>
+                  ) : null}
+                  {link.ready ? (
+                    <Link
+                      href={link.href}
+                      className="rounded-sm transition hover:text-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-400/80 focus-visible:ring-offset-2"
+                    >
+                      {link.label}
+                    </Link>
+                  ) : (
+                    <span className="cursor-default text-zinc-400" title="Coming soon">
+                      {link.label}
+                    </span>
+                  )}
+                </span>
+              ))}
+            </nav>
           </div>
         </div>
       </div>
