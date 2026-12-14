@@ -28,6 +28,7 @@ function iconHref(path: string) {
   return `${basePath}${clean}`;
 }
 
+const iconMain = iconHref("/assets/icon.png");
 const icon32 = iconHref("/assets/tapsy-favicon-32.png");
 const icon192 = iconHref("/assets/tapsy-favicon-192.png");
 const iconApple = iconHref("/assets/tapsy-apple-touch.png");
@@ -38,6 +39,7 @@ export const metadata: Metadata = {
   description: siteContent.meta.description,
   icons: {
     icon: [
+      { url: iconMain, type: "image/png" },
       { url: icon32, sizes: "32x32", type: "image/png" },
       { url: icon192, sizes: "192x192", type: "image/png" },
     ],
