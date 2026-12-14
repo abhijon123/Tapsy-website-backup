@@ -45,22 +45,31 @@ export function LegalToc({ sections }: { sections: LegalSection[] }) {
       className="rounded-2xl border border-zinc-100 bg-[#f7f7f8]/80 p-4 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0"
     >
       <p className="m-0 p-0 text-[11px] font-bold uppercase text-zinc-400">On this page</p>
-      <ul className="mt-3 space-y-1">
-        {sections.map((section) => (
-          <li key={section.id}>
-            <a
-              href={`#${section.id}`}
-              className={cn(
-                "block rounded-md py-1.5 text-[13px] leading-snug tracking-normal transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-400/80 focus-visible:ring-offset-2 max-lg:px-2 lg:px-0",
-                activeId === section.id
-                  ? "font-semibold text-violet-700 max-lg:bg-violet-50"
-                  : "text-zinc-500 hover:text-zinc-900"
-              )}
-            >
-              {section.title}
-            </a>
-          </li>
-        ))}
+      <ul className="m-0 mt-3 list-none space-y-1 p-0">
+        {sections.map((section) => {
+          const match = section.title.match(/^(\d+\.)\s*(.*)$/);
+          const num = match?.[1];
+          const label = match ? match[2] : section.title;
+
+          return (
+            <li key={section.id} className="m-0 p-0">
+              <a
+                href={`#${section.id}`}
+                className={cn(
+                  "flex items-baseline gap-1.5 rounded-md py-1.5 text-[13px] leading-snug tracking-normal transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-400/80 focus-visible:ring-offset-2 max-lg:px-2 lg:px-0",
+                  activeId === section.id
+                    ? "font-semibold text-violet-700 max-lg:bg-violet-50"
+                    : "text-zinc-500 hover:text-zinc-900"
+                )}
+              >
+                {num ? (
+                  <span className="w-5 shrink-0 tabular-nums">{num}</span>
+                ) : null}
+                <span>{label}</span>
+              </a>
+            </li>
+          );
+        })}
       </ul>
       <a
         href="#top"

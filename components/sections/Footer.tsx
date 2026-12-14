@@ -23,8 +23,8 @@ const quickLinksRight = [
 const legalLinks = [
   { label: "Privacy Policy", href: "/privacy-policy", ready: true },
   { label: "Terms & Conditions", href: "/terms", ready: true },
-  { label: "Cookie Policy", href: "/cookies", ready: false },
-  { label: "Refund Policy", href: "/refund", ready: false },
+  { label: "Cookie Policy", href: "/cookies", ready: true },
+  { label: "Refund Policy", href: "/refund", ready: true },
 ];
 
 /** Brand gradient for social glyphs — purple → magenta → coral */
