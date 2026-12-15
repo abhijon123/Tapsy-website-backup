@@ -6,14 +6,14 @@ frontend:
         - npm ci --legacy-peer-deps
     build:
       commands:
+        - export AMPLIFY_SSR="true"
         - export NEXT_PUBLIC_BASE_PATH=""
         - npm run build
   artifacts:
-    baseDirectory: out
+    baseDirectory: .next
     files:
       - '**/*'
   cache:
     paths:
       - node_modules/**/*
       - .next/cache/**/*
-
