@@ -79,6 +79,7 @@ function PlanCard({
         </span>
       )}
       <MagicCard
+        contentClassName="h-full"
         className={cn(
           "h-full rounded-[28px] bg-white",
           plan.featured
@@ -96,7 +97,7 @@ function PlanCard({
               $
               <NumberTicker value={price} duration={500} />
             </span>
-            <span className="text-[15px] font-medium text-zinc-400">/mo</span>
+            <span className="text-[15px] font-medium text-zinc-400">/month</span>
           </p>
           <p className="mt-3 min-h-[3rem] text-[15px] leading-relaxed text-zinc-500">
             {plan.blurb}

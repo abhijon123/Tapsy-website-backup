@@ -7,7 +7,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { BrandLogo } from "@/components/ui/brand-logo";
 import { Menu, X, Smartphone } from "lucide-react";
-import { cn, goToDownloadCta } from "@/lib/utils";
+import { cn, goToDownloadCta, pinSectionAfterNavigation } from "@/lib/utils";
 
 type NavLink = {
   label: string;
@@ -49,9 +49,15 @@ export function Navbar() {
   /** Ignore scroll-spy while a nav click is scrolling to its target */
   const spyLockedUntil = useRef(0);
 
-  const selectNav = (href: string) => {
+  const selectNav = (href: string, e: React.MouseEvent) => {
     setActiveHref(href);
     spyLockedUntil.current = Date.now() + 900;
+
+    const sectionId = navLinks.find((l) => l.href === href)?.sectionId;
+    const opensNewTab = e.metaKey || e.ctrlKey || e.shiftKey || e.altKey;
+    if (sectionId && pathname !== "/" && !opensNewTab) {
+      pinSectionAfterNavigation(sectionId);
+    }
   };
 
   // Transparent at top → dark glass over hero only → white blur after (incl. publish)
@@ -252,7 +258,7 @@ export function Navbar() {
                 key={link.label}
                 href={link.href}
                 aria-current={active ? "true" : undefined}
-                onClick={() => selectNav(link.href)}
+                onClick={(e) => selectNav(link.href, e)}
                 className={cn(
                   "relative whitespace-nowrap rounded-sm pb-1.5 text-[14px] font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-400/80 focus-visible:ring-offset-2 lg:text-[15px]",
                   active
@@ -321,8 +327,8 @@ export function Navbar() {
                   key={link.label}
                   href={link.href}
                   aria-current={active ? "true" : undefined}
-                  onClick={() => {
-                    selectNav(link.href);
+                  onClick={(e) => {
+                    selectNav(link.href, e);
                     setMobileMenuOpen(false);
                   }}
                   className={cn(

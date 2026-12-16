@@ -6,10 +6,11 @@ import { cn } from "@/lib/utils";
 type MagicCardProps = {
   children: React.ReactNode;
   className?: string;
+  contentClassName?: string;
 };
 
 /** Cursor glare card — light interactive depth without heavy glow */
-export function MagicCard({ children, className }: MagicCardProps) {
+export function MagicCard({ children, className, contentClassName }: MagicCardProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState({ x: 50, y: 50 });
   const [hover, setHover] = useState(false);
@@ -39,7 +40,7 @@ export function MagicCard({ children, className }: MagicCardProps) {
             : undefined,
         }}
       />
-      <div className="relative z-10">{children}</div>
+      <div className={cn("relative z-10", contentClassName)}>{children}</div>
     </div>
   );
 }

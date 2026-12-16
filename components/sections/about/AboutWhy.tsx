@@ -47,14 +47,14 @@ export function AboutWhy() {
       />
 
       <div className="site-rail relative">
-        <Reveal className="mx-auto mb-10 max-w-5xl text-center sm:mb-12">
+        <Reveal className="mb-10 text-center sm:mb-12">
           <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-violet-600">
             Why Tapsy?
           </p>
           <h2 className="type-section mt-3 text-foreground">
             <WordsPullUp
               text="Consumers trust people, not anonymous reviews"
-              className="justify-center max-lg:flex-wrap lg:!flex-nowrap"
+              className="justify-center"
             />
           </h2>
           <p className="type-lead mx-auto mt-4">
