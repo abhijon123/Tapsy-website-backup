@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 import { Reveal } from "@/components/ui/reveal";
 import { AppStoreBadge, GooglePlayBadge } from "@/components/ui/store-badges";
 import { TypewriterText } from "@/components/ui/hero-4";
-import { assetUrl } from "@/lib/utils";
+import { assetUrl, downloadCtaArrivalScript } from "@/lib/utils";
 
 const defaultTypewriter = [
   "Start watching.",
@@ -28,7 +28,13 @@ export function DownloadCTA({
   titleOneLine?: boolean;
 } = {}) {
   return (
-    <section id="download-cta" className="site-section-tight bg-white">
+    <section id="download-cta" className="site-section-tight scroll-mt-16 bg-white">
+      {/* Executes from the server HTML only; inert when React renders it client-side */}
+      <script
+        type={typeof window === "undefined" ? "text/javascript" : "text/plain"}
+        suppressHydrationWarning
+        dangerouslySetInnerHTML={{ __html: downloadCtaArrivalScript }}
+      />
       <div className="site-rail">
         <Reveal>
           <div className="relative overflow-hidden rounded-[28px] text-white">
