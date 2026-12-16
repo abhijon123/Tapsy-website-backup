@@ -8,6 +8,43 @@ import { cn } from "@/lib/utils";
 
 type FaqItem = { q: string; a: string };
 
+// type="email" alone allows addresses like "name..@site.com", so also reject
+// leading, trailing or consecutive dots and require a dot in the domain.
+const emailPattern = /^[^\s@.]+(\.[^\s@.]+)*@([^\s@.]+\.)+[^\s@.]{2,}$/;
+
+const contactUrl =
+  (process.env.NEXT_PUBLIC_API_BASE_URL || "").replace(/\/+$/, "") +
+  (process.env.NEXT_PUBLIC_CONTACT_API || "/api/contact");
+
+async function sendContactMessage(payload: {
+  name: string;
+  email: string;
+  question: string;
+}) {
+  const genericError = "Something went wrong. Please try again.";
+  let res: Response;
+  try {
+    res = await fetch(contactUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(20000),
+    });
+  } catch {
+    throw new Error("Couldn’t reach the server. Check your connection and try again.");
+  }
+
+  const body = await res.json().catch(() => null);
+  if (res.ok && body?.status === "success") return;
+  if (res.status === 429) {
+    throw new Error("Too many attempts. Please wait a moment and try again.");
+  }
+  if (res.status === 400 && typeof body?.message === "string" && body.message) {
+    throw new Error(body.message);
+  }
+  throw new Error(genericError);
+}
+
 const defaultFaqs: FaqItem[] = [
   {
     q: "What is Tapsy for businesses?",
@@ -49,7 +86,8 @@ export function FaqContact({
   faqs?: FaqItem[];
 } = {}) {
   const [open, setOpen] = useState(-1);
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
+  const [error, setError] = useState("");
 
   return (
     <section id="faq" className="site-section bg-[#f7f7f8]">
@@ -66,36 +104,93 @@ export function FaqContact({
 
             <form
               className="mt-8 space-y-4"
-              onSubmit={(e) => {
+              onInput={() => {
+                setError("");
+                setStatus((s) => (s === "sent" ? "idle" : s));
+              }}
+              onSubmit={async (e) => {
                 e.preventDefault();
-                setSent(true);
+                if (status !== "idle") return;
+                const form = e.currentTarget;
+                const field = (key: string) =>
+                  form.elements.namedItem(key) as
+                    | HTMLInputElement
+                    | HTMLTextAreaElement;
+                const email = field("email");
+                if (!emailPattern.test(email.value)) {
+                  email.setCustomValidity("Please enter a valid email address.");
+                  email.reportValidity();
+                  return;
+                }
+                for (const key of ["name", "question"]) {
+                  const input = field(key);
+                  if (!input.value.trim()) {
+                    input.setCustomValidity("Please fill out this field.");
+                    input.reportValidity();
+                    return;
+                  }
+                }
+
+                setError("");
+                setStatus("sending");
+                try {
+                  await sendContactMessage({
+                    name: field("name").value.trim(),
+                    email: email.value,
+                    question: field("question").value.trim(),
+                  });
+                  form.reset();
+                  setStatus("sent");
+                } catch (err) {
+                  setStatus("idle");
+                  setError((err as Error).message);
+                }
               }}
             >
+              <fieldset
+                disabled={status === "sending"}
+                className="min-w-0 space-y-4"
+              >
               <div className="grid gap-4 sm:grid-cols-2">
                 <input
                   required
+                  name="name"
+                  onInput={(e) => e.currentTarget.setCustomValidity("")}
                   placeholder="Enter your name"
                   className="rounded-2xl border border-zinc-200 bg-white px-4 py-3.5 text-[15px] text-zinc-900 outline-none placeholder:text-zinc-400 focus:border-fuchsia-300 focus:ring-2 focus:ring-fuchsia-100"
                 />
                 <input
                   required
                   type="email"
+                  name="email"
+                  onInput={(e) => e.currentTarget.setCustomValidity("")}
                   placeholder="Enter your email"
                   className="rounded-2xl border border-zinc-200 bg-white px-4 py-3.5 text-[15px] text-zinc-900 outline-none placeholder:text-zinc-400 focus:border-fuchsia-300 focus:ring-2 focus:ring-fuchsia-100"
                 />
               </div>
               <textarea
                 required
+                name="question"
+                onInput={(e) => e.currentTarget.setCustomValidity("")}
                 rows={8}
                 placeholder="Tell us about your question..."
                 className="w-full resize-none rounded-2xl border border-zinc-200 bg-white px-4 py-3.5 text-[15px] text-zinc-900 outline-none placeholder:text-zinc-400 focus:border-fuchsia-300 focus:ring-2 focus:ring-fuchsia-100"
               />
               <button
                 type="submit"
-                className="rounded-2xl bg-gradient-tapsy px-7 py-3.5 text-[15px] font-bold text-white shadow-[0_12px_30px_-12px_rgba(217,70,239,0.55)] transition hover:brightness-105"
+                className="rounded-2xl bg-gradient-tapsy px-7 py-3.5 text-[15px] font-bold text-white shadow-[0_12px_30px_-12px_rgba(217,70,239,0.55)] transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-60"
               >
-                {sent ? "Sent" : "Submit"}
+                {status === "sending" ? "Sending..." : status === "sent" ? "Sent" : "Submit"}
               </button>
+              </fieldset>
+              <div aria-live="polite">
+                {error && <p className="text-[14px] text-red-600">{error}</p>}
+                {status === "sent" && (
+                  <p className="text-[14px] text-emerald-700">
+                    Thanks! Your message has been sent.
+                  </p>
+                )}
+              </div>
             </form>
           </Reveal>
         </div>
