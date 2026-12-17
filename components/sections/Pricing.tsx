@@ -32,50 +32,35 @@ const businessPlans: Plan[] = [
     name: "Free",
     monthly: 0,
     yearly: 0,
+    yearlyUnit: "/semi-annually",
     blurb: "Start free. Record takes and grow your feed.",
     accent: "from-[#3B82F6] to-[#9333EA]",
     featured: false,
     cta: "Get started",
     items: [
-      "Review home feed",
-      "Basic discovery filters",
-      "Up to 3 video uploads",
-      "Standard QR share",
-      "Community support",
+      "(1) Marketing video upload",
+      "(4) CTA Tap Offers a month",
+      "Basic view of all video reviews",
+      "Respond to customer reviews",
+      "Add + Gig Pro to same log-in",
     ],
   },
   {
     name: "Pro",
     monthly: 99,
-    yearly: 79,
+    yearly: 549,
+    yearlyUnit: "/semi-annually",
     blurb: "For creators and venues that want reach and trends.",
     accent: "from-[#9333EA] to-[#D946EF]",
     featured: true,
     cta: "Go Pro",
     items: [
-      "Advanced filters",
+      "(10) Marketing video uploads",
+      "(30) CTA Tap Offers a month",
+      "Social media cross platform",
       "Review trend graphs",
-      "Up to 7 videos / week",
-      "Unlimited chat",
-      "Priority placement",
-      "Custom profile link",
-    ],
-  },
-  {
-    name: "Enterprise",
-    monthly: 199,
-    yearly: 159,
-    blurb: "Scale verified video reviews across locations.",
-    accent: "from-[#D946EF] to-[#FF6A3D]",
-    featured: false,
-    cta: "Talk to sales",
-    items: [
-      "Full analytics suite",
-      "Custom QR + NFC",
-      "Unlimited uploads",
-      "Multi-location tools",
-      "Priority support",
-      "Dedicated success manager",
+      "Unlimited chats initiated",
+      "Rating distribution charts",
     ],
   },
 ];
@@ -85,6 +70,7 @@ const gigPlans: Plan[] = [
     name: "Free",
     monthly: 0,
     yearly: 0,
+    yearlyUnit: "/semi-annually",
     blurb: "Start free and build your public Gig Pro page.",
     accent: "from-[#3B82F6] to-[#9333EA]",
     featured: false,
@@ -103,7 +89,7 @@ const gigPlans: Plan[] = [
     yearly: 149.99,
     decimals: 2,
     monthlyUnit: "/month",
-    yearlyUnit: "/year",
+    yearlyUnit: "/semi-annually",
     blurb: "Get paid, tipped and sponsored with the full toolkit.",
     accent: "from-[#9333EA] to-[#D946EF]",
     featured: true,
@@ -213,7 +199,7 @@ export function Pricing() {
             </h2>
             <p className="type-lead mt-3">
               {audience === "business"
-                ? "From first take to multi location brand. Pick a plan that grows with you."
+                ? "From first take to full reach. Pick a plan that grows with you."
                 : "Start free. Upgrade when you are ready to get paid."}
             </p>
           </div>
@@ -281,29 +267,28 @@ export function Pricing() {
                 yearly ? "text-zinc-950" : "text-zinc-400"
               )}
             >
-              Yearly
+              Semi-annually
             </span>
-            <span className="rounded-full bg-gradient-tapsy px-3 py-1 text-[12px] font-bold text-white">
-              {audience === "business" ? "Save 20%" : "Save 58%"}
+            <span
+              className={cn(
+                "rounded-full px-3 py-1 text-[12px] font-bold transition",
+                yearly ? "bg-gradient-tapsy text-white" : "bg-zinc-200 text-zinc-400"
+              )}
+            >
+              {audience === "business" ? "Save 29%" : "Save 17%"}
             </span>
           </div>
         </BlurFade>
 
-        {/* Desktop / large — full grid (3-up business, 2-up gig) */}
+        {/* Desktop / large — full grid (2 centered cards per audience) */}
         <BlurFade key={`grid-${audience}`} className="hidden lg:block">
           <div
-            className={cn(
-              "mt-10 grid items-stretch gap-7",
-              audience === "business" ? "grid-cols-3" : "grid-cols-6"
-            )}
+            className="mt-10 grid grid-cols-6 items-stretch gap-7"
           >
             {plans.map((plan, i) => (
               <div
                 key={`${audience}-${plan.name}`}
-                className={cn(
-                  audience === "gig" && "col-span-2",
-                  audience === "gig" && i === 0 && "col-start-2"
-                )}
+                className={cn("col-span-2", i === 0 && "col-start-2")}
               >
                 <PlanCard plan={plan} yearly={yearly} />
               </div>
