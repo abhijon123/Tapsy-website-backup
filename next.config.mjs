@@ -1,3 +1,6 @@
+import { createRequire } from 'module';
+
+const require = createRequire(import.meta.url);
 /** @type {import('next').NextConfig} */
 const isProd = process.env.NODE_ENV === "production";
 const isAmplifySsr = process.env.AMPLIFY_SSR === "true";
